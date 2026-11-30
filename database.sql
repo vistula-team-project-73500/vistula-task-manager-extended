@@ -1,7 +1,3 @@
--- Vistula Task Manager Extended - demonstration database schema
--- Run this in Supabase SQL Editor on a separate demonstration database/project
--- or with separate demonstration tables.
-
 -- Categories table
 CREATE TABLE IF NOT EXISTS categories (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -30,10 +26,6 @@ GRANT USAGE ON SCHEMA public TO anon;
 GRANT SELECT, INSERT ON TABLE categories TO anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tasks TO anon;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon;
-
--- Row Level Security (RLS) for demonstration
--- Enable RLS and allow anon/public access for the demo application.
--- Adjust policies for production use.
 
 ALTER TABLE categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
