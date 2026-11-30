@@ -1,0 +1,158 @@
+# Vistula Task Manager Extended
+
+Student ID: 73500
+
+## Deployed Application
+
+- Application: https://vistula-team-project-73500.github.io/vistula-task-manager-extended/
+- Statistics page: https://vistula-team-project-73500.github.io/vistula-task-manager-extended/statistics.html
+- Application info JSON: https://vistula-team-project-73500.github.io/vistula-task-manager-extended/info.json
+
+## Project Description
+
+This project is an extended Task Manager web application built with HTML, CSS, JavaScript, GitHub Pages, and Supabase. It extends the basic Task Manager with task categories, category assignment, filtering, and a statistics page.
+
+## Database Structure
+
+The demonstration database uses two related tables.
+
+### `categories`
+
+| Column | Type   | Requirements |
+|--------|--------|--------------|
+| id     | BIGINT | Primary key, automatically generated |
+| name   | TEXT   | Required |
+
+### `tasks`
+
+| Column      | Type    | Requirements |
+|-------------|---------|--------------|
+| id          | BIGINT  | Primary key, automatically generated |
+| title       | TEXT    | Required |
+| description | TEXT    | Optional |
+| completed   | BOOLEAN | Default `false` |
+| category_id | BIGINT  | Foreign key referencing `categories.id` |
+| nickname    | TEXT    | Optional, kept from Task 1 |
+| due_at      | TIMESTAMPTZ | Optional, kept from Task 1 |
+
+The SQL schema and RLS policies are in [`database.sql`](./database.sql).
+
+## Relationship Between Tasks and Categories
+
+There is a **one-to-many** relationship between `categories` and `tasks`:
+
+- One category can contain many tasks.
+- Each task belongs to one category (or no category if `category_id` is `NULL`).
+- `tasks.category_id` is a foreign key referencing `categories.id`.
+
+## Supabase Configuration
+
+Public configuration is stored in [`config.json`](./config.json):
+
+```json
+{
+  "supabaseUrl": "YOUR_SUPABASE_URL",
+  "supabasePublishableKey": "YOUR_SUPABASE_ANON_KEY",
+  "tasksTable": "tasks",
+  "categoriesTable": "categories"
+}
+```
+
+Use a separate demonstration Supabase database or separate demonstration tables. Do not publish secret API keys, service role keys, or database passwords.
+
+## Example REST API Requests
+
+Replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with your public Supabase project values.
+
+### Get all categories
+
+```http
+GET /rest/v1/categories?select=*
+apikey: YOUR_SUPABASE_ANON_KEY
+Authorization: Bearer YOUR_SUPABASE_ANON_KEY
+```
+
+Example:
+
+```bash
+curl "YOUR_SUPABASE_URL/rest/v1/categories?select=*" \
+  -H "apikey: YOUR_SUPABASE_ANON_KEY" \
+  -H "Authorization: Bearer YOUR_SUPABASE_ANON_KEY"
+```
+
+### Create a category
+
+```http
+POST /rest/v1/categories
+apikey: YOUR_SUPABASE_ANON_KEY
+Authorization: Bearer YOUR_SUPABASE_ANON_KEY
+Content-Type: application/json
+Prefer: return=representation
+
+{
+  "name": "University"
+}
+```
+
+### Get tasks with category names
+
+```http
+GET /rest/v1/tasks?select=*,categories(name)
+apikey: YOUR_SUPABASE_ANON_KEY
+Authorization: Bearer YOUR_SUPABASE_ANON_KEY
+```
+
+### Get tasks from a selected category
+
+```http
+GET /rest/v1/tasks?category_id=eq.1
+apikey: YOUR_SUPABASE_ANON_KEY
+Authorization: Bearer YOUR_SUPABASE_ANON_KEY
+```
+
+### Get incomplete tasks
+
+```http
+GET /rest/v1/tasks?completed=eq.false
+apikey: YOUR_SUPABASE_ANON_KEY
+Authorization: Bearer YOUR_SUPABASE_ANON_KEY
+```
+
+### Update a task, including its category
+
+```http
+PATCH /rest/v1/tasks?id=eq.1
+apikey: YOUR_SUPABASE_ANON_KEY
+Authorization: Bearer YOUR_SUPABASE_ANON_KEY
+Content-Type: application/json
+Prefer: return=representation
+
+{
+  "title": "Updated task",
+  "description": "Updated description",
+  "completed": false,
+  "category_id": 2
+}
+```
+
+## Team Collaboration
+
+- `statistics.html` was prepared as the team statistics page and displays the implementer Student ID: 72786.
+- The statistics page calculates values dynamically from Supabase and includes a **Refresh Statistics** button.
+
+## Collaboration Pull Requests
+
+Replace the links below with the actual merged Pull Request URLs from your repositories:
+
+- My Pull Request to partner's repository: [ADD_LINK_HERE](ADD_LINK_HERE)
+- Partner's Pull Request to my repository: [ADD_LINK_HERE](ADD_LINK_HERE)
+
+## Files
+
+- `index.html` - main Task Manager application
+- `app.js` - application logic and Supabase REST API calls
+- `statistics.html` - dynamic statistics page
+- `config.json` - public Supabase configuration
+- `info.json` - application information
+- `database.sql` - SQL schema and RLS policies
+- `README.md` - project documentation
