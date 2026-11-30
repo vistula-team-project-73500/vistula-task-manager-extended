@@ -51,8 +51,8 @@ Public configuration is stored in [`config.json`](./config.json):
 
 ```json
 {
-  "supabaseUrl": "YOUR_SUPABASE_URL",
-  "supabasePublishableKey": "YOUR_SUPABASE_ANON_KEY",
+  "supabaseUrl": "https://widzdpizxvurywlcfyge.supabase.co",
+  "supabasePublishableKey": "sb_publishable_RBti_w4eP91rwc6ZbZuPuA_AJD1x4uv",
   "tasksTable": "tasks",
   "categoriesTable": "categories"
 }
@@ -62,7 +62,6 @@ Use a separate demonstration Supabase database or separate demonstration tables.
 
 ## Example REST API Requests
 
-Replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with your public Supabase project values.
 
 ### Get all categories
 
