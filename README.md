@@ -143,7 +143,7 @@ Prefer: return=representation
 
 Replace the links below with the actual merged Pull Request URLs from your repositories:
 
-- My Pull Request to partner's repository: [ADD_LINK_HERE](ADD_LINK_HERE)
+- My Pull Request to partner's repository: [ADD_LINK_HERE](https://github.com/72786-Rudzenia/vistula-task-manager-extended/pull/1)
 - Partner's Pull Request to my repository: [ADD_LINK_HERE](ADD_LINK_HERE)
 
 ## Files
