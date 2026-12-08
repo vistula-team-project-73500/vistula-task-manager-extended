@@ -51,8 +51,8 @@ Public configuration is stored in [`config.json`](./config.json):
 
 ```json
 {
-  "supabaseUrl": "YOUR_SUPABASE_URL",
-  "supabasePublishableKey": "YOUR_SUPABASE_ANON_KEY",
+  "supabaseUrl": "https://widzdpizxvurywlcfyge.supabase.co",
+  "supabasePublishableKey": "sb_publishable_RBti_w4eP91rwc6ZbZuPuA_AJD1x4uv",
   "tasksTable": "tasks",
   "categoriesTable": "categories"
 }
@@ -62,7 +62,6 @@ Use a separate demonstration Supabase database or separate demonstration tables.
 
 ## Example REST API Requests
 
-Replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with your public Supabase project values.
 
 ### Get all categories
 
@@ -144,8 +143,8 @@ Prefer: return=representation
 
 Replace the links below with the actual merged Pull Request URLs from your repositories:
 
-- My Pull Request to partner's repository: [ADD_LINK_HERE](ADD_LINK_HERE)
-- Partner's Pull Request to my repository: [ADD_LINK_HERE](ADD_LINK_HERE)
+- [ My Pull Request to partner's repository](https://github.com/72786-Rudzenia/vistula-task-manager-extended/pull/1)
+- [Partner's Pull Request to my repository](https://github.com/vistula-team-project-73500/vistula-task-manager-extended/pull/1)
 
 ## Files
 
