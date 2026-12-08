@@ -155,5 +155,6 @@ Replace the links below with the actual merged Pull Request URLs from your repos
 - `info.json` - application information
 - `database.sql` - SQL schema and RLS policies
 - `README.md` - project documentation
+- `style.css` - separate CSS file for the main app
 
 
