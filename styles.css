@@ -178,6 +178,12 @@
       border-color: var(--burgundy-light);
     }
 
+    .page-link::after {
+      content: "→";
+      margin-left: 6px;
+      font-size: 1rem;
+    }
+
     #status-message {
       display: none;
       padding: 12px 16px;
