@@ -354,7 +354,7 @@
       border-color: var(--burgundy-light);
     }
 
-    .page-link::after { content: '->’'; }
+    .page-link::after { content: '->'; }
 
     @media (max-width: 680px) {
       body { padding: 28px 14px 60px; }
